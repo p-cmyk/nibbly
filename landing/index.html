@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nibbly — Tu salud, a mordisquitos 🍑</title>
+<meta name="description" content="La app de nutrición con IA que la gente quiere usar cada día. Plan de comidas, doctora IA, agua y pegatinas coleccionables.">
+<style>
+  :root{
+    --peach:#FF8FA3; --peach-soft:#FFB3C6; --mint:#79D7C1; --cream:#FFF5EE;
+    --ink:#463731; --dim:#8A7268; --gold:#F5B860; --sky:#6FA8FF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,'SF Pro Rounded',BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+    color:var(--ink);background:var(--cream);overflow-x:hidden;
+  }
+  /* noise overlay */
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+  /* hero */
+  .hero{
+    background:linear-gradient(160deg,#FFE3EC 0%,#FFF0E4 45%,#D4F1F4 100%);
+    padding:26px 0 0;position:relative;
+  }
+  nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+  .logo{font-size:26px;font-weight:900;letter-spacing:-.5px}
+  .logo span{color:var(--peach)}
+  .cta{
+    background:var(--peach);color:#fff;border:none;font-weight:800;font-size:15px;
+    padding:12px 24px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;
+    box-shadow:0 6px 18px #ff8fa366;transition:transform .15s;
+  }
+  .cta:hover{transform:translateY(-2px)}
+  .cta.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 14px #0001}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:52px 0 70px}
+  h1{font-size:clamp(38px,6vw,58px);font-weight:900;letter-spacing:-2px;line-height:1.04}
+  h1 .hl{color:var(--peach)}
+  .sub{font-size:19px;color:var(--dim);margin:20px 0 28px;line-height:1.55;max-width:46ch}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .phone{
+    width:min(300px,80%);margin:0 auto;background:#fff;border-radius:44px;padding:14px;
+    box-shadow:0 30px 60px #46373122,0 0 0 10px #ffffff88;transform:rotate(3deg);
+  }
+  .phone .screen{background:linear-gradient(180deg,#FFF5EE,#FFE9DD);border-radius:32px;padding:20px 16px;font-size:13px}
+  .pill{background:#fff;border-radius:16px;padding:11px 13px;margin-top:9px;box-shadow:0 3px 10px #0000000d;display:flex;gap:9px;align-items:center;font-weight:700}
+  .pill small{display:block;color:var(--dim);font-weight:600}
+  .ring{width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--peach) 0 62%,#f4e1d6 62% 100%);display:grid;place-items:center;font-size:11px;font-weight:900}
+  .ring i{background:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+  /* wave divider */
+  .wave{display:block;width:100%;height:70px;margin-top:-1px}
+  section{padding:74px 0}
+  .kicker{color:var(--peach);font-weight:900;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-1.2px;margin:10px 0 14px}
+  .lead{color:var(--dim);font-size:17px;max-width:60ch;line-height:1.6}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:38px}
+  .card{
+    background:#fff;border-radius:26px;padding:26px 22px;box-shadow:0 8px 24px #4637310d;
+    border:1.5px solid #f4e1d6;transition:transform .18s;
+  }
+  .card:hover{transform:translateY(-5px) rotate(-.5deg)}
+  .card .emoji{font-size:36px}
+  .card h3{font-size:18px;margin:12px 0 8px;font-weight:900}
+  .card p{color:var(--dim);font-size:14.5px;line-height:1.55}
+  .band{background:linear-gradient(120deg,#463731,#5d4a41);color:#fff;position:relative}
+  .band .kicker{color:var(--gold)}
+  .band h2{color:#fff}
+  .band .lead{color:#d8c7bd}
+  .band .card{background:#ffffff10;border-color:#ffffff22;backdrop-filter:blur(6px)}
+  .band .card h3{color:#fff}.band .card p{color:#d8c7bd}
+  .stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .stars b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:38px;max-width:720px}
+  .price{background:#fff;border-radius:28px;padding:30px 26px;border:1.5px solid #f4e1d6}
+  .price.plus{border:2.5px solid var(--peach);box-shadow:0 14px 40px #ff8fa32e;position:relative}
+  .price .tag{position:absolute;top:-13px;left:24px;background:var(--peach);color:#fff;font-size:12px;font-weight:900;padding:5px 12px;border-radius:999px}
+  .price h3{font-size:21px;font-weight:900}
+  .price .amount{font-size:34px;font-weight:900;margin:8px 0;letter-spacing:-1px}
+  .price .amount small{font-size:15px;color:var(--dim);font-weight:700}
+  .price ul{list-style:none;margin:14px 0 22px}
+  .price li{padding:7px 0;font-size:14.5px;color:var(--dim)}
+  .price li::before{content:'✓  ';color:var(--mint);font-weight:900}
+  .invest{background:linear-gradient(150deg,#FFE3EC,#EDE4FF 60%,#D4F1F4)}
+  .metric{display:flex;gap:34px;flex-wrap:wrap;margin-top:30px}
+  .metric div b{font-size:34px;font-weight:900;letter-spacing:-1px;display:block}
+  .metric div span{color:var(--dim);font-size:14px;font-weight:600}
+  footer{padding:44px 0 60px;text-align:center;color:var(--dim);font-size:14px}
+  .mascots{font-size:30px;letter-spacing:8px;margin-bottom:12px}
+  @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.phone{transform:rotate(0);margin-top:10px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <div class="logo">🍑 Nibbly<span>.</span></div>
+      <a class="cta" href="#descarga">Probar la beta</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Tu salud,<br>a <span class="hl">mordisquitos</span>.</h1>
+        <p class="sub">La app de nutrición con <b>IA de verdad</b>: planifica tus comidas, cuida tu agua y tu deporte, y te acompaña como una nutricionista — mientras coleccionas pegatinas por cada hábito cumplido. 🌟</p>
+        <div class="btns">
+          <a class="cta" href="#descarga">📱 Únete a la beta</a>
+          <a class="cta ghost" href="#inversores">Somos tu próxima inversión →</a>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <b style="font-size:15px">¡Hola, Pablo! 🌤️</b>
+          <div class="pill"><div class="ring"><i>62%</i></div><div>1.340 kcal<small>de 2.150 · vas perfecto</small></div></div>
+          <div class="pill">💧 <div>1,15 L de 2,5 L<small>arrastra para ajustar</small></div></div>
+          <div class="pill">🩺 <div>5 novedades de tu doctora IA<small>«tus jueves tienen un patrón…»</small></div></div>
+          <div class="pill">🌟 <div>¡Pegatina nueva: Salmón Zen!<small>pescado azul 2× esta semana</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 Q 180 0 360 38 T 720 38 T 1080 38 T 1440 30 L 1440 70 L 0 70 Z" fill="#FFF5EE"/></svg>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">El problema</div>
+    <h2>Las apps de salud se abandonan.<br>Los datos se acumulan. Nadie te guía.</h2>
+    <p class="lead">El 80&nbsp;% deja las apps de nutrición en dos semanas: registrar a mano agota. Tu reloj mide todo, pero nadie convierte esos datos en decisiones. Nibbly cierra ese hueco con IA que analiza en profundidad y te habla como una persona.</p>
+    <div class="cards">
+      <div class="card"><div class="emoji">📸</div><h3>Registro sin fricción</h3><p>Foto o vídeo del plato → la IA identifica alimentos, calcula macros y lo apunta. Escribir es opcional.</p></div>
+      <div class="card"><div class="emoji">🗓️</div><h3>Plan por franjas</h3><p>Comidas en franjas de tiempo flexibles, no horarios militares. El plan se adapta a tu vida, con el porqué de cada comida.</p></div>
+      <div class="card"><div class="emoji">🩺</div><h3>Doctora IA</h3><p>Análisis semanal profundo de dieta, sueño, deporte y agua. Te pregunta con calma y sus propuestas se aplican a tu app con un toque.</p></div>
+      <div class="card"><div class="emoji">🌟</div><h3>Pegatinas</h3><p>Cada hábito suelta una pegatina dibujada a mano. Comunes, raras y doradas. Tu constancia, convertida en colección.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="stars">
+    <b style="top:12%;left:8%"></b><b style="top:30%;left:24%;animation-delay:.6s"></b><b style="top:18%;left:56%;animation-delay:1.2s"></b>
+    <b style="top:60%;left:70%;animation-delay:.3s"></b><b style="top:75%;left:14%;animation-delay:1.7s"></b><b style="top:40%;left:88%;animation-delay:.9s"></b>
+    <b style="top:85%;left:48%;animation-delay:2.2s"></b><b style="top:8%;left:78%;animation-delay:1.4s"></b>
+  </div>
+  <div class="wrap">
+    <div class="kicker">El producto</div>
+    <h2>Un solo sistema: comida, agua, deporte, suplementos y ánimo.</h2>
+    <p class="lead">Integrado con Apple Salud en tiempo real. Diseño kawaii-pastel con 7 temas (de Melocotón a Midnight ✨) y 4 identidades de marca. Hecho para ganar un Apple Design Award.</p>
+    <div class="cards">
+      <div class="card"><div class="emoji">💧</div><h3>Agua arrastrable</h3><p>Un tanque líquido que mueves con el dedo, como el easter egg del Apple Watch. Widget en camino.</p></div>
+      <div class="card"><div class="emoji">🎙️</div><h3>Voz en tiempo real</h3><p>Habla con tu coach mientras cocinas. La IA controla la pantalla: fichas, opciones y texto aparecen solos.</p></div>
+      <div class="card"><div class="emoji">🕰️</div><h3>Tu yo del pasado</h3><p>Compara tu vida actual con tus mejores épocas usando tu histórico de Salud. «Con tu rutina de marzo llegarías 3 semanas antes.»</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="descarga">
+  <div class="wrap">
+    <div class="kicker">Precios</div>
+    <h2>Gratis para empezar. Plus para volar.</h2>
+    <div class="price-grid">
+      <div class="price">
+        <h3>Nibbly</h3>
+        <div class="amount">0 € <small>para siempre</small></div>
+        <ul><li>Plan semanal automático</li><li>Registro de agua, comida y deporte</li><li>Pegatinas y objetivos post-it</li><li>IA ligera para dudas rápidas</li></ul>
+        <a class="cta ghost" href="#">Unirme a la beta</a>
+      </div>
+      <div class="price plus">
+        <div class="tag">14 días gratis</div>
+        <h3>Nibbly+</h3>
+        <div class="amount">6,99 € <small>/ mes</small></div>
+        <ul><li>Doctora IA · análisis profundo</li><li>Matriz de Decisiones aplicada</li><li>Foto-registro con cámara y vídeo</li><li>Conversación por voz en tiempo real</li><li>Histórico completo + «yo del pasado»</li></ul>
+        <a class="cta" href="#">Probar Nibbly+</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="invest" id="inversores">
+  <div class="wrap">
+    <div class="kicker">Para inversores</div>
+    <h2>La salud es el próximo mercado que la IA reinventa.</h2>
+    <p class="lead">Buscamos una pre-seed de <b>750.000 €</b> para 18 meses: beta, lanzamiento en España y métricas de conversión para levantar la mayor seed europea de salud-IA. El pitch completo vive dentro de la propia app (Ajustes → Pitch 🚀) — eso también es producto.</p>
+    <div class="metric">
+      <div><b>€4.4B</b><span>salud digital en Europa (2025)</span></div>
+      <div><b>18 %</b><span>CAGR del sector</span></div>
+      <div><b>×10</b><span>menor coste IA: cada alimento se analiza una sola vez</span></div>
+      <div><b>0→25k</b><span>descargas objetivo año 1</span></div>
+    </div>
+    <div style="margin-top:34px"><a class="cta" href="mailto:hola@nibbly.app">hola@nibbly.app</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="mascots">🍑 🍊 🐸</div>
+  <b>Nibbly</b> — tu salud, a mordisquitos · Nibbly acompaña, no sustituye a tu médico.<br>
+  © 2026 Nibbly · Hecho con 💛 en España
+</footer>
+
+</body>
+</html>
