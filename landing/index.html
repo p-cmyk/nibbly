@@ -100,14 +100,14 @@
   <div class="wrap">
     <nav>
       <div class="logo">🍑 Nibbly<span>.</span></div>
-      <a class="cta" href="#descarga">Probar la beta</a>
+      <a class="cta" href="#waitlist">Probar la beta</a>
     </nav>
     <div class="hero-grid">
       <div>
         <h1>Tu salud,<br>a <span class="hl">mordisquitos</span>.</h1>
         <p class="sub">La app de nutrición con <b>IA de verdad</b>: planifica tus comidas, cuida tu agua y tu deporte, y te acompaña como una nutricionista — mientras coleccionas pegatinas por cada hábito cumplido. 🌟</p>
         <div class="btns">
-          <a class="cta" href="#descarga">📱 Únete a la beta</a>
+          <a class="cta" href="#waitlist">📱 Únete a la beta</a>
           <a class="cta ghost" href="#inversores">Somos tu próxima inversión →</a>
         </div>
       </div>
@@ -157,7 +157,63 @@
   </div>
 </section>
 
-<section id="descarga">
+<section id="capturas" style="padding-top:40px">
+  <div class="wrap">
+    <div class="kicker">La app, de verdad</div>
+    <h2>Así se ve en tu iPhone.</h2>
+    <p class="lead">Capturas reales del prototipo funcionando (Expo · iPhone 16 Pro).</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/screen-1.png" alt="Pantalla Hoy" onerror="this.parentElement.classList.add('empty')"><figcaption>Hoy — calorías, tendencia y lo que toca</figcaption><div class="ph">🏠<br><small>añade img/screen-1.png</small></div></figure>
+      <figure class="shot"><img src="img/screen-2.png" alt="Plan semanal" onerror="this.parentElement.classList.add('empty')"><figcaption>Plan — tu día completo por franjas</figcaption><div class="ph">📅<br><small>añade img/screen-2.png</small></div></figure>
+      <figure class="shot"><img src="img/screen-3.png" alt="Agua" onerror="this.parentElement.classList.add('empty')"><figcaption>Agua — arrastra el nivel con el dedo</figcaption><div class="ph">💧<br><small>añade img/screen-3.png</small></div></figure>
+    </div>
+    <style>
+      .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:34px;max-width:760px}
+      .shot{margin:0;text-align:center}
+      .shot img{width:100%;max-width:230px;border-radius:32px;border:6px solid #fff;box-shadow:0 18px 40px #46373122;display:block;margin:0 auto}
+      .shot .ph{display:none}
+      .shot.empty img{display:none}
+      .shot.empty .ph{display:grid;place-items:center;height:340px;max-width:230px;margin:0 auto;border-radius:32px;border:2px dashed #d9c6ba;font-size:40px;color:#b49a8c;background:#fff8f2}
+      .shot.empty .ph small{font-size:12px}
+      .shot figcaption{font-size:13.5px;color:var(--dim);margin-top:10px;font-weight:600}
+    </style>
+
+    <div class="kicker" style="margin-top:70px">Cómo funciona</div>
+    <h2>Tres pasos. Cero fricción.</h2>
+    <div class="cards" style="margin-top:28px">
+      <div class="card"><div class="emoji">1️⃣ 📸</div><h3>Captura</h3><p>Foto al plato, escaneo del código de barras o dictado por voz. Apuntar deja de ser un trabajo.</p></div>
+      <div class="card"><div class="emoji">2️⃣ 🧠</div><h3>La IA piensa</h3><p>Cruza lo que comes con tu sueño, tus pasos y tus entrenos de Apple Salud. Detecta patrones que tú no ves.</p></div>
+      <div class="card"><div class="emoji">3️⃣ 🌟</div><h3>Tú decides</h3><p>Te propone cambios en tarjetas: aceptas con un toque y tu plan se ajusta. Y de paso, pegatina nueva.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist" style="padding-top:30px">
+  <div class="wrap">
+    <div style="background:linear-gradient(120deg,#FF8FA3,#FF70A6);border-radius:34px;padding:46px 30px;text-align:center;color:#fff;box-shadow:0 20px 50px #ff8fa34d">
+      <h2 style="color:#fff;margin:0 0 8px">Únete a la lista de espera 🍑</h2>
+      <p style="opacity:.92;font-size:16px;max-width:46ch;margin:0 auto 22px;line-height:1.5">Beta privada en iPhone. Los primeros 500 se llevan Nibbly+ gratis 6 meses y la pegatina dorada de fundador.</p>
+      <form id="wl" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap" onsubmit="return wlJoin(event)">
+        <input id="wl-email" type="email" required placeholder="tu@email.com" style="padding:14px 20px;border-radius:999px;border:none;font-size:15px;min-width:min(300px,80vw);font-family:inherit">
+        <button class="cta" style="background:#463731;box-shadow:none" type="submit">Apuntarme</button>
+      </form>
+      <p id="wl-ok" style="display:none;font-weight:800;font-size:17px;margin-top:14px">🎉 ¡Estás dentro! Te escribiremos muy pronto.</p>
+      <p style="opacity:.75;font-size:12px;margin-top:14px">Sin spam. Solo el acceso y novedades importantes.</p>
+    </div>
+    <script>
+      function wlJoin(e){
+        e.preventDefault();
+        var em=document.getElementById('wl-email').value;
+        try{var l=JSON.parse(localStorage.getItem('nibbly-wl')||'[]');l.push({email:em,at:new Date().toISOString()});localStorage.setItem('nibbly-wl',JSON.stringify(l));}catch(_){}
+        document.getElementById('wl').style.display='none';
+        document.getElementById('wl-ok').style.display='block';
+        return false;
+      }
+    </script>
+  </div>
+</section>
+
+<section id="descarga" style="padding-top:30px">
   <div class="wrap">
     <div class="kicker">Precios</div>
     <h2>Gratis para empezar. Plus para volar.</h2>
