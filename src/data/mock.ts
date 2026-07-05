@@ -229,6 +229,17 @@ export const WATER_WEEK = [1900, 2300, 2500, 1700, 1150, 0, 0]; // ml, hoy = vie
 export const SEDENTARY_WEEK = [8.5, 9.0, 7.5, 10.5, 9.5, 0, 0]; // horas
 export const SPORT_WEEK = [45, 0, 30, 0, 0, 0, 0]; // min hechos
 
+// Calorías consumidas últimos 7 días (hoy = índice 4, parcial en vivo)
+export const KCAL_WEEK = [2210, 2050, 2320, 1980, 2150, 0, 0];
+
+/** Frase de esfuerzo: qué hacer para cuadrar el día con el objetivo. */
+export function kcalAdvice(kcal: number): { txt: string; tone: 'ok' | 'up' | 'down' } {
+  const diff = kcal - PROFILE.objetivoKcal;
+  if (diff > 80) return { txt: `Te pasas en ${diff} kcal → recorta en la cena (el pan es el candidato fácil)`, tone: 'down' };
+  if (diff < -80) return { txt: `Vas ${-diff} kcal por debajo → añade proteína a la media mañana`, tone: 'up' };
+  return { txt: 'Clavado en tu objetivo — mantén así ✨', tone: 'ok' };
+}
+
 // ---------- Objetivos ----------
 
 export type Goal = {

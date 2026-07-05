@@ -29,6 +29,7 @@ export const ALL_ROUTES: { path: string; label: string; emoji: string }[] = [
   { path: '/chat/s1', label: 'Chat IA (histórico)', emoji: '🗂️' },
   { path: '/voice', label: 'Conversación por voz', emoji: '🎙️' },
   { path: '/camera', label: 'Captura foto/vídeo IA', emoji: '📸' },
+  { path: '/barcode', label: 'Escáner código de barras', emoji: '🏷️' },
   { path: '/doctor', label: 'Doctora IA · Decisiones', emoji: '🩺' },
   { path: '/paywall', label: 'Suscripción (paywall)', emoji: '💎' },
   { path: '/food/pollo', label: 'Ficha alimento', emoji: '🍗' },
@@ -108,7 +109,7 @@ export function DebugPanel() {
 
       {/* Expanded window */}
       {open && (
-        <View style={{ position: 'absolute', inset: 0, zIndex: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: '#00000066', padding: 18 }}>
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 999, elevation: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: '#00000066', padding: 18 }}>
           <View style={{ width: '100%', maxWidth: 420, maxHeight: height * 0.78, borderRadius: 28, backgroundColor: t.card, borderWidth: 1, borderColor: t.border, overflow: 'hidden' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderBottomWidth: 1, borderColor: t.border }}>
               <T style={{ fontWeight: '900', fontSize: 17 }}>🛠️ Panel de debug</T>

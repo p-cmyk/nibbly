@@ -7,6 +7,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenBG } from '@/components/backgrounds';
+import { Icon } from '@/components/Icon';
 import { Sticker } from '@/components/Sticker';
 import { CornerButton, FONT, T } from '@/components/ui';
 import { CHAT_SESSIONS, type ChatMsg } from '@/data/mock';
@@ -33,6 +34,7 @@ export default function ChatScreen() {
   const session = CHAT_SESSIONS.find((s) => s.id === id);
   const [msgs, setMsgs] = useState<ChatMsg[]>(session?.mensajes ?? []);
   const [text, setText] = useState('');
+  const [dictating, setDictating] = useState(false);
 
   const send = (msg?: string) => {
     const content = (msg ?? text).trim();
@@ -103,38 +105,45 @@ export default function ChatScreen() {
           ))}
         </ScrollView>
 
-        {/* Input bar */}
+        {/* Input bar: camera · [input + dictation mic inside] · send/conversation */}
         <View
           style={{
             flexDirection: 'row', alignItems: 'center', gap: 8,
             paddingHorizontal: 14, paddingTop: 8, paddingBottom: Math.max(insets.bottom, 10),
             backgroundColor: t.tabBg, borderTopWidth: 1, borderColor: t.border,
           }}>
-          <Pressable onPress={() => router.push('/camera')} hitSlop={8}>
-            <T style={{ fontSize: 22 }}>📷</T>
+          <Pressable onPress={() => router.push('/camera')} hitSlop={8} style={{ width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: t.card2, borderWidth: 1, borderColor: t.border }}>
+            <Icon name="camera" size={19} color={t.dim} />
           </Pressable>
-          <TextInput
-            value={text}
-            onChangeText={setText}
-            placeholder={`Escribe a ${brand.name}…`}
-            placeholderTextColor={t.faint}
-            style={{
-              flex: 1, backgroundColor: t.card2, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 10,
-              color: t.text, fontFamily: FONT, fontSize: 15, borderWidth: 1, borderColor: t.border,
-            }}
-            onSubmitEditing={() => send()}
-            returnKeyType="send"
-          />
+          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: t.card2, borderRadius: 22, borderWidth: 1, borderColor: t.border, paddingLeft: 16, paddingRight: 6 }}>
+            <TextInput
+              value={text}
+              onChangeText={setText}
+              placeholder={`Escribe a ${brand.name}…`}
+              placeholderTextColor={t.faint}
+              style={{ flex: 1, paddingVertical: 10, color: t.text, fontFamily: FONT, fontSize: 15 }}
+              onSubmitEditing={() => send()}
+              returnKeyType="send"
+            />
+            <Pressable onPress={() => setDictating(!dictating)} hitSlop={6} style={{ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: dictating ? t.danger + '22' : 'transparent' }}>
+              <Icon name="mic" size={18} color={dictating ? t.danger : t.faint} />
+            </Pressable>
+          </View>
           {text.trim() ? (
             <Pressable onPress={() => send()} style={{ backgroundColor: t.primary, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }}>
-              <T style={{ color: t.onPrimary, fontSize: 18, fontWeight: '900' }}>↑</T>
+              <Icon name="send" size={19} color={t.onPrimary} />
             </Pressable>
           ) : (
-            <Pressable onPress={() => router.push('/voice')} style={{ backgroundColor: t.accent, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }}>
-              <T style={{ fontSize: 18 }}>🎙️</T>
+            <Pressable onPress={() => router.push('/voice')} style={{ backgroundColor: t.primary, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="voice" size={19} color={t.onPrimary} />
             </Pressable>
           )}
         </View>
+        {dictating && (
+          <View style={{ backgroundColor: t.tabBg, paddingBottom: 6, alignItems: 'center' }}>
+            <T style={{ fontSize: 11.5, color: t.danger, fontWeight: '700' }}>● dictando… habla y el texto aparecerá aquí (demo)</T>
+          </View>
+        )}
       </KeyboardAvoidingView>
     </ScreenBG>
   );

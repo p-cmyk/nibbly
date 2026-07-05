@@ -18,8 +18,20 @@ export default function WaterScreen() {
   week[4] = waterToday; // hoy en vivo
 
   return (
-    <Screen title="Agua 💧" subtitle="Arrastra el nivel como en el widget del Apple Watch.">
-      <View style={{ marginTop: 16 }}>
+    <Screen title="Agua 💧" subtitle="Arrastra el nivel con el dedo, como en el Apple Watch.">
+      <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
+        <View style={{ flex: 1, backgroundColor: t.water + '22', borderRadius: 14, padding: 10, alignItems: 'center' }}>
+          <T style={{ fontSize: 11.5, color: t.dim, fontWeight: '700' }}>OBJETIVO HOY</T>
+          <T style={{ fontSize: 16, fontWeight: '900' }}>{(PROFILE.objetivoAgua / 1000).toFixed(1).replace('.', ',')} L</T>
+        </View>
+        <View style={{ flex: 1, backgroundColor: waterToday >= PROFILE.objetivoAgua ? t.success + '22' : t.card, borderRadius: 14, padding: 10, alignItems: 'center', borderWidth: 1, borderColor: t.border }}>
+          <T style={{ fontSize: 11.5, color: t.dim, fontWeight: '700' }}>{waterToday >= PROFILE.objetivoAgua ? 'COMPLETADO' : 'TE FALTAN'}</T>
+          <T style={{ fontSize: 16, fontWeight: '900', color: waterToday >= PROFILE.objetivoAgua ? t.success : t.water }}>
+            {waterToday >= PROFILE.objetivoAgua ? '✓ ¡hecho!' : `${((PROFILE.objetivoAgua - waterToday) / 1000).toFixed(2).replace('.', ',')} L`}
+          </T>
+        </View>
+      </View>
+      <View style={{ marginTop: 12 }}>
         <WaterTank ml={waterToday} target={PROFILE.objetivoAgua} onChange={setWaterToday} width={width - 40} height={320} />
       </View>
 

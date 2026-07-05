@@ -7,6 +7,7 @@ import { Animated, Easing, KeyboardAvoidingView, Platform, Pressable, TextInput,
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenBG } from '@/components/backgrounds';
+import { Icon } from '@/components/Icon';
 import { Sticker } from '@/components/Sticker';
 import { Card, CornerButton, FONT, T } from '@/components/ui';
 import { useBrand, useTheme } from '@/state/AppContext';
@@ -115,18 +116,18 @@ export default function VoiceScreen() {
           <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 22, paddingBottom: Math.max(insets.bottom + 8, 20) }}>
             <Pressable
               onPress={() => setMuted(!muted)}
-              style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: muted ? t.warning : t.card, borderWidth: 1, borderColor: t.border, alignItems: 'center', justifyContent: 'center' }}>
-              <T style={{ fontSize: 24 }}>{muted ? '🔇' : '🎙️'}</T>
+              style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: muted ? t.warning + '33' : t.card, borderWidth: 1.5, borderColor: muted ? t.warning : t.border, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="mic" size={26} color={muted ? t.warning : t.text} />
             </Pressable>
             <Pressable
               onPress={() => router.back()}
               style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: t.danger, alignItems: 'center', justifyContent: 'center' }}>
-              <T style={{ fontSize: 24 }}>📞</T>
+              <Icon name="phoneDown" size={28} color="#FFFFFF" />
             </Pressable>
             <Pressable
               onPress={() => setKeyboard(true)}
-              style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: t.card, borderWidth: 1, borderColor: t.border, alignItems: 'center', justifyContent: 'center' }}>
-              <T style={{ fontSize: 24 }}>⌨️</T>
+              style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: t.card, borderWidth: 1.5, borderColor: t.border, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="keyboard" size={26} color={t.text} />
             </Pressable>
           </View>
         )}

@@ -24,7 +24,10 @@ export function WaterTank({
     () =>
       PanResponder.create({
         onStartShouldSetPanResponder: () => true,
+        onStartShouldSetPanResponderCapture: () => true,
         onMoveShouldSetPanResponder: () => true,
+        onMoveShouldSetPanResponderCapture: () => true,
+        onPanResponderTerminationRequest: () => false,
         onPanResponderGrant: () => { startMl.current = ml; },
         onPanResponderMove: (_e, g) => {
           const deltaMl = (-g.dy / (height - 40)) * target * 1.4;
@@ -59,15 +62,18 @@ export function WaterTank({
         <Path d={wave(10, 10)} fill={t.water} opacity={0.35} />
         <Path d={wave(0, 14)} fill={t.water} opacity={0.85} />
       </Svg>
-      {/* target line */}
+      {/* target line + label */}
       <View
         pointerEvents="none"
         style={{
           position: 'absolute', left: 12, right: 12,
           top: height - (target / (target * 1.4)) * (height - 40),
-          borderTopWidth: 2, borderColor: t.text, borderStyle: 'dashed', opacity: 0.35,
-        }}
-      />
+          borderTopWidth: 2, borderColor: t.text, borderStyle: 'dashed', opacity: 0.4,
+        }}>
+        <View style={{ alignSelf: 'flex-end', backgroundColor: t.card, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2, marginTop: 4, borderWidth: 1, borderColor: t.border }}>
+          <T style={{ fontSize: 11, fontWeight: '800' }}>🎯 objetivo {(target / 1000).toFixed(1).replace('.', ',')} L</T>
+        </View>
+      </View>
       <View pointerEvents="none" style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         <T style={{ fontSize: 15, fontWeight: '700', opacity: 0.75 }}>{done ? '¡Objetivo cumplido! 🎉' : 'Arrastra para ajustar'}</T>
         <T style={{ fontSize: 52, fontWeight: '900', letterSpacing: -1.5 }}>

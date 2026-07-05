@@ -10,11 +10,39 @@ import { ScreenBG, WaveDivider } from '@/components/backgrounds';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Sticker } from '@/components/Sticker';
 import { Card, CornerButton, MacroBar, ProgressRing, SectionTitle, StatPill, T } from '@/components/ui';
+import { PillButton } from '@/components/ui';
 import {
-  DAYS, GOALS, HEALTHKIT, PROFILE, SUPPLEMENTS, TODAY_INDEX, WEEK_WORKOUTS,
-  foodById, macrosFor, mealsOfDay, sportById,
+  DAYS, GOALS, HEALTHKIT, KCAL_WEEK, PROFILE, SUPPLEMENTS, TODAY_INDEX, WEEK_WORKOUTS,
+  foodById, kcalAdvice, macrosFor, mealsOfDay, sportById,
 } from '@/data/mock';
 import { useApp, useTheme } from '@/state/AppContext';
+
+const SLOT_START: Record<string, string> = { desayuno: '07:00', media: '10:30', almuerzo: '13:30', merienda: '17:00', cena: '20:00' };
+const SLOT_END: Record<string, string> = { desayuno: '09:00', media: '12:00', almuerzo: '15:00', merienda: '18:30', cena: '21:30' };
+
+function minsUntil(hhmm: string) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const now = new Date();
+  return h * 60 + m - (now.getHours() * 60 + now.getMinutes());
+}
+function fmtIn(mins: number) {
+  if (mins <= 0) return '¡ahora!';
+  const h = Math.floor(mins / 60);
+  return h ? `en ${h} h ${mins % 60 > 0 ? `${mins % 60} min` : ''}`.trim() : `en ${mins} min`;
+}
+function fmtGap(mins: number) {
+  const h = Math.floor(Math.abs(mins) / 60);
+  const m = Math.abs(mins) % 60;
+  return `${h ? `${h} h ` : ''}${m ? `${m} min` : ''}`.trim();
+}
+
+function TimeChip({ mins, color }: { mins: number; color: string }) {
+  return (
+    <View style={{ backgroundColor: color + '22', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, alignSelf: 'flex-start' }}>
+      <T style={{ fontSize: 12, fontWeight: '900', color }}>⏳ {fmtIn(mins)}</T>
+    </View>
+  );
+}
 
 export default function HoyScreen() {
   const t = useTheme();
@@ -70,6 +98,29 @@ export default function HoyScreen() {
                 </View>
               </View>
             </View>
+
+            {/* Trend vs objetivo */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, borderTopWidth: 1, borderColor: t.border, paddingTop: 12 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 4, height: 34 }}>
+                {KCAL_WEEK.slice(0, 5).map((v, i) => {
+                  const val = i === 4 ? planned.kcal : v;
+                  const over = val > PROFILE.objetivoKcal + 80;
+                  return (
+                    <View key={i} style={{ alignItems: 'center', gap: 2 }}>
+                      <View style={{ width: 9, height: Math.max(6, (val / 2600) * 30), borderRadius: 3, backgroundColor: over ? t.warning : t.success, opacity: i === 4 ? 1 : 0.5 }} />
+                    </View>
+                  );
+                })}
+              </View>
+              <View style={{ flex: 1 }}>
+                <T style={{ fontSize: 11.5, color: t.dim, fontWeight: '700' }}>
+                  TENDENCIA · media {Math.round(KCAL_WEEK.slice(0, 4).reduce((a, b) => a + b, 0) / 4)} kcal · objetivo {PROFILE.objetivoKcal}
+                </T>
+                <T style={{ fontSize: 12.5, fontWeight: '800', marginTop: 2, color: kcalAdvice(planned.kcal).tone === 'ok' ? t.success : kcalAdvice(planned.kcal).tone === 'down' ? t.warning : t.water }}>
+                  {kcalAdvice(planned.kcal).txt}
+                </T>
+              </View>
+            </View>
           </Card>
 
           {/* Quick stats */}
@@ -103,10 +154,13 @@ export default function HoyScreen() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <T style={{ fontSize: 12.5, color: t.dim, fontWeight: '700' }}>
-                      {nextMeal.slot === 'almuerzo' ? 'ALMUERZO · 13:30 – 15:00' : nextMeal.slot.toUpperCase()}
+                      {nextMeal.slot.toUpperCase()} · {SLOT_START[nextMeal.slot]} – {SLOT_END[nextMeal.slot]}
                     </T>
                     <T style={{ fontSize: 17, fontWeight: '800' }}>{nextMeal.titulo}</T>
-                    <T style={{ fontSize: 13, color: t.dim }}>{macrosFor(nextMeal.items).kcal} kcal · toca en ~40 min</T>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3 }}>
+                      <T style={{ fontSize: 13, color: t.dim }}>{macrosFor(nextMeal.items).kcal} kcal</T>
+                      <TimeChip mins={minsUntil(SLOT_START[nextMeal.slot])} color={t.food} />
+                    </View>
                   </View>
                   <T style={{ fontSize: 20, color: t.faint }}>›</T>
                 </View>
@@ -115,20 +169,36 @@ export default function HoyScreen() {
               <Card><T>¡Día completado! 🎉</T></Card>
             )}
 
+            {/* Gap between meal and workout */}
+            {nextMeal && workout && sport && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginVertical: 7, paddingHorizontal: 24 }}>
+                <View style={{ flex: 1, height: 1, backgroundColor: t.border }} />
+                <T style={{ fontSize: 11.5, color: t.faint, fontWeight: '700' }}>
+                  {fmtGap(minsUntil(workout.hora) - minsUntil(SLOT_END[nextMeal.slot]))} entre comida y entreno
+                </T>
+                <View style={{ flex: 1, height: 1, backgroundColor: t.border }} />
+              </View>
+            )}
+
             {/* Workout */}
             {workout && sport && (
-              <Card style={{ marginTop: 10 }} onPress={() => router.push(`/sportdetail/${sport.id}` as never)}>
+              <Card onPress={() => router.push(`/sportdetail/${sport.id}` as never)}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
                   <Sticker id={sport.sticker} size={40} />
                   <View style={{ flex: 1 }}>
                     <T style={{ fontSize: 12.5, color: t.dim, fontWeight: '700' }}>ENTRENO DE HOY · {workout.hora}</T>
                     <T style={{ fontSize: 17, fontWeight: '800' }}>{sport.nombre} · {workout.min} min</T>
-                    <T style={{ fontSize: 13, color: t.dim }}>≈ {Math.round((sport.kcalHora * workout.min) / 60)} kcal · {sport.apto}</T>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3 }}>
+                      <T style={{ fontSize: 13, color: t.dim }}>≈ {Math.round((sport.kcalHora * workout.min) / 60)} kcal</T>
+                      <TimeChip mins={minsUntil(workout.hora)} color={t.sport} />
+                    </View>
                   </View>
                   <T style={{ fontSize: 20, color: t.faint }}>›</T>
                 </View>
               </Card>
             )}
+
+            <PillButton label="📅 Ver el plan de hoy completo" tone="soft" small onPress={() => router.push('/plan?day=4' as never)} style={{ marginTop: 12 }} />
           </View>
           <WaveDivider color={t.card2} flip />
         </View>

@@ -225,10 +225,17 @@ export function MacroBar({ prot, carb, grasa }: { prot: number; carb: number; gr
         {seg(carb, t.food)}
         {seg(grasa, t.supp, false, true)}
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
-        <T style={{ fontSize: 12, color: t.dim }}>🥩 Prot {prot} g</T>
-        <T style={{ fontSize: 12, color: t.dim }}>🍞 Carb {carb} g</T>
-        <T style={{ fontSize: 12, color: t.dim }}>🥑 Grasa {grasa} g</T>
+      <View style={{ flexDirection: 'row', marginTop: 6 }}>
+        {([
+          [t.sport, `Prot ${prot} g`],
+          [t.food, `Carb ${carb} g`],
+          [t.supp, `Grasa ${grasa} g`],
+        ] as const).map(([c, label]) => (
+          <View key={label} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, minWidth: 0 }}>
+            <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: c }} />
+            <T numberOfLines={1} style={{ fontSize: 11, color: t.dim, flexShrink: 1 }}>{label}</T>
+          </View>
+        ))}
       </View>
     </View>
   );

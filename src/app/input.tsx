@@ -21,6 +21,7 @@ export default function InputModal() {
     { emoji: '🏃', label: 'Deporte', sub: 'Sesión o paseo', color: t.sport, go: () => router.push('/sport') },
     { emoji: '💊', label: 'Suplemento', sub: 'Marcar toma', color: t.supp, go: () => router.push('/supplements') },
     { emoji: '📸', label: 'Foto IA', sub: 'La IA lo calcula', color: t.primary, go: () => router.push('/camera') },
+    { emoji: '🏷️', label: 'Código de barras', sub: 'Escanea el producto', color: t.accent, go: () => router.push('/barcode' as never) },
     { emoji: '💉', label: 'Medicación', sub: 'Registro privado', color: t.med, go: () => router.push('/editor/medicacion' as never) },
   ];
 

@@ -28,9 +28,9 @@ export default function EditorScreen() {
     const food = foodById(id ?? '');
     if (food) return { nombre: food.nombre, sticker: food.sticker, unidad: '150 g', dias: [true, true, true, true, true, false, false] };
     const meal = mealById(id ?? '');
-    if (meal) return { nombre: meal.titulo, sticker: foodById(meal.items[0].foodId)?.sticker ?? 'estrella', unidad: '1 ración', dias: [true, true, true, true, true, true, true] };
+    if (meal) return { nombre: meal.titulo, stickers: meal.items.map((i) => foodById(i.foodId)?.sticker ?? 'estrella'), unidad: '1 ración', dias: [true, true, true, true, true, true, true] };
     return { nombre: id === 'medicacion' ? 'Medicación' : 'Nuevo elemento', sticker: 'estrella', unidad: '1 unidad', dias: [true, true, true, true, true, true, true] };
-  }, [id]);
+  }, [id]) as { nombre: string; sticker?: string; stickers?: string[]; unidad: string; dias: boolean[] };
 
   const [period, setPeriod] = useState(1);
   const [days, setDays] = useState<boolean[]>(target.dias);
@@ -49,8 +49,12 @@ export default function EditorScreen() {
 
   return (
     <Screen title="Editar toma 🗓️" subtitle={`Periodicidad, momento y cantidad de «${target.nombre}».`}>
-      <View style={{ alignItems: 'center', marginTop: 8 }}>
-        <Sticker id={target.sticker} size={64} />
+      <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
+        {(target.stickers ?? [target.sticker ?? 'estrella']).slice(0, 4).map((s, i) => (
+          <View key={`${s}-${i}`} style={{ marginLeft: i === 0 ? 0 : -18 }}>
+            <Sticker id={s} size={i === 0 ? 60 : 48} />
+          </View>
+        ))}
       </View>
 
       <SectionTitle>Periodicidad</SectionTitle>
